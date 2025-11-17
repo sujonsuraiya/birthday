@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Suraiya 🎉</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #87ceeb, #e0f7fa); /* Sky blue */
+      font-family: 'Segoe UI', sans-serif;
+      overflow-x: hidden;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .container {
+      text-align: center;
+      width: 100%;
+    }
+
+    button {
+      padding: 12px 30px;
+      font-size: clamp(16px, 2vw, 20px);
+      font-weight: bold;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: #ff6f61;
+      color: #fff;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: #e85a50;
+    }
+
+    /* Birthday Card */
+    .card {
+      width: 100%;
+      max-width: 350px;
+      aspect-ratio: 3 / 2; /* Keeps proportion */
+      perspective: 1000px;
+      margin: 20px auto 0;
+      display: none;
+      cursor: pointer;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 1s;
+    }
+
+    .card.open .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-front, .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 15px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: clamp(1rem, 4vw, 1.5rem);
+      font-weight: bold;
+      padding: 20px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    }
+
+    .card-front {
+      background: #ff6f61;
+      color: #fff;
+      text-align: center;
+    }
+
+    .card-back {
+      background: #fff;
+      color: #ff6f61;
+      transform: rotateY(180deg);
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .card-back h1 {
+      font-size: clamp(1.2rem, 5vw, 1.8rem);
+      margin-bottom: 10px;
+    }
+
+    .card-back p {
+      font-size: clamp(0.9rem, 3vw, 1rem);
+    }
+
+    /* Confetti */
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #fff;
+      top: -10px;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+
+    footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: clamp(14px, 2vw, 16px);
+      color: #fff;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <button id="surpriseBtn">Click Me 🎁</button>
+
+    <!-- Birthday Card -->
+    <div id="birthdayCard" class="card">
+      <div class="card-inner">
+        <div class="card-front">
+          🎂 Tap to Open 🎂
+        </div>
+        <div class="card-back">
+          <h1>🎉 Happy Birthday, Suraiya! 🎉</h1>
+          <p>Wishing you lots of love, joy & success 💖</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>— With love, Sujon</footer>
+
+  <script>
+    const button = document.getElementById('surpriseBtn');
+    const card = document.getElementById('birthdayCard');
+
+    button.addEventListener('click', () => {
+      card.style.display = 'block';
+      button.style.display = 'none';
+    });
+
+    // Open card on click
+    card.addEventListener('click', () => {
+      card.classList.toggle('open');
+      if (card.classList.contains('open')) {
+        launchConfetti();
+      }
+    });
+
+    function launchConfetti() {
+      for (let i = 0; i < 120; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        document.body.appendChild(confetti);
+
+        confetti.style.left = Math.random() * window.innerWidth + 'px';
+        confetti.style.backgroundColor =
+          `hsl(${Math.random() * 360}, 100%, 50%)`;
+        confetti.style.animationDuration = 2 + Math.random() * 3 + 's';
+
+        setTimeout(() => confetti.remove(), 5000);
+      }
+    }
+  </script>
+
+</body>
+</html>
